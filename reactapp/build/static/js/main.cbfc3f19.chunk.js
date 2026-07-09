@@ -1,0 +1,2 @@
+(this.webpackJsonpreactapp=this.webpackJsonpreactapp||[]).push([[0],{14:function(t,e,n){"use strict";n.r(e);var c=n(0),a=n.n(c),o=n(3),r=n.n(o),i=n(4),s=n.n(i);var p=t=>{t&&t instanceof Function&&n.e(3).then(n.bind(null,15)).then(e=>{let n=e.getCLS,c=e.getFID,a=e.getFCP,o=e.getLCP,r=e.getTTFB;n(t),c(t),a(t),o(t),r(t)})},u=n(1);r.a.createRoot(document.getElementById("root")).render(Object(u.jsx)(a.a.StrictMode,{children:Object(u.jsx)(s.a,{})})),p()},4:function(t,e){}},[[14,1,2]]]);
+//# sourceMappingURL=main.cbfc3f19.chunk.js.map
