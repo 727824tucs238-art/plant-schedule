@@ -1,14 +1,13 @@
 package com.examly.springapp.model;
 
-import javax.persistence.*;
+import javax.persistence.Entity;
+import javax.persistence.GeneratedValue;
+import javax.persistence.GenerationType;
+import javax.persistence.Id;
+import javax.validation.constraints.Min;
 import javax.validation.constraints.NotBlank;
-import javax.validation.constraints.NotNull;
-import javax.validation.constraints.Positive;
-
-import java.time.LocalDate;
 
 @Entity
-@Table(name = "plants")
 public class Plant {
 
  @Id
@@ -18,30 +17,23 @@ public class Plant {
  @NotBlank(message = "Plant name is required")
  private String plantName;
 
- @NotNull(message = "Watering frequency is required")
- @Positive(message = "Watering frequency must be a positive number")
- private Integer wateringFrequency;
+ @Min(value = 1, message = "Watering frequency must be at least 1 day")
+ private int waterFrequencyDays;
 
- private Integer sunlightHours;
+ @Min(value = 0, message = "Sunlight hours cannot be negative")
+ private int sunlightHoursRequired;
 
- private Integer temperature;
-
- private LocalDate lastWatered;
+ @Min(value = 0, message = "Ideal temperature cannot be negative")
+ private int idealTemperatureCelsius;
 
  public Plant() {
  }
 
- public Plant(String plantName, Integer wateringFrequency, Integer sunlightHours, Integer temperature) {
+ public Plant(String plantName, int waterFrequencyDays, int sunlightHoursRequired, int idealTemperatureCelsius) {
  this.plantName = plantName;
- this.wateringFrequency = wateringFrequency;
- this.sunlightHours = sunlightHours;
- this.temperature = temperature;
- }
-
- public Plant(String plantName, Integer wateringFrequency, LocalDate lastWatered) {
- this.plantName = plantName;
- this.wateringFrequency = wateringFrequency;
- this.lastWatered = lastWatered;
+ this.waterFrequencyDays = waterFrequencyDays;
+ this.sunlightHoursRequired = sunlightHoursRequired;
+ this.idealTemperatureCelsius = idealTemperatureCelsius;
  }
 
  public Long getId() {
@@ -60,36 +52,28 @@ public class Plant {
  this.plantName = plantName;
  }
 
- public Integer getWateringFrequency() {
- return wateringFrequency;
+ public int getWaterFrequencyDays() {
+ return waterFrequencyDays;
  }
 
- public void setWateringFrequency(Integer wateringFrequency) {
- this.wateringFrequency = wateringFrequency;
+ public void setWaterFrequencyDays(int waterFrequencyDays) {
+ this.waterFrequencyDays = waterFrequencyDays;
  }
 
- public Integer getSunlightHours() {
- return sunlightHours;
+ public int getSunlightHoursRequired() {
+ return sunlightHoursRequired;
  }
 
- public void setSunlightHours(Integer sunlightHours) {
- this.sunlightHours = sunlightHours;
+ public void setSunlightHoursRequired(int sunlightHoursRequired) {
+ this.sunlightHoursRequired = sunlightHoursRequired;
  }
 
- public Integer getTemperature() {
- return temperature;
+ public int getIdealTemperatureCelsius() {
+ return idealTemperatureCelsius;
  }
 
- public void setTemperature(Integer temperature) {
- this.temperature = temperature;
- }
-
- public LocalDate getLastWatered() {
- return lastWatered;
- }
-
- public void setLastWatered(LocalDate lastWatered) {
- this.lastWatered = lastWatered;
+ public void setIdealTemperatureCelsius(int idealTemperatureCelsius) {
+ this.idealTemperatureCelsius = idealTemperatureCelsius;
  }
 }
 

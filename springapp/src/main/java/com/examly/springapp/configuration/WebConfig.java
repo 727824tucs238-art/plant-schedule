@@ -11,7 +11,7 @@ public class WebConfig implements WebMvcConfigurer {
  public void addCorsMappings(CorsRegistry registry) {
  registry.addMapping("/api/**")
  .allowedOrigins(
- "https://8081-aaebaabcebaadebcbfaefebaadbfcdecfafccfe.premiumproject.examly.io",
+ "https://8080-aaebaabcebaadebcbfaefebaadbfcdecfafccfe.premiumproject.examly.io/",
  "http://localhost:8081"
  )
  .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
