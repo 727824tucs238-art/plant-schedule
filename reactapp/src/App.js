@@ -25,7 +25,6 @@ function App() {
 
  const handleSave = async (plantData) => {
  try {
- // Convert test format to backend format
  const backendData = {
  plantName: plantData.name,
  wateringFrequency: parseInt(plantData.wateringFrequency) || 0,
